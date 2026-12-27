@@ -21,6 +21,12 @@ export default defineConfig({
   },
 
   projects: [
+    {
+  name: 'web',
+  testDir: './tests',
+  testIgnore: ['api/**', 'e2e/**'],
+  use: { ...devices['Desktop Chrome'] },
+},
     /* Testes de API (não abrem navegador) */
     {
       name: 'api',

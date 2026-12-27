@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { login, loginNoNavegador, criarlivro } from '../Support/api-helpers';
+import { login, loginNoNavegador, criarlivro, apagarlivro } from '../Support/api-helpers';
 import { admin, leitor, novolivro } from '../Support/dados';
 
 test.use({ baseURL: 'http://localhost:3000' });
@@ -23,5 +23,5 @@ test('livro criado pela API aparece na listagem', async ({ page }) => {
 });
 
 test.afterEach(async ({ request }) => {
-  // TODO: apagar o livro criado no setup
+  await apagarlivro(request, tokenAdmin, livro);
 });
